@@ -1,0 +1,487 @@
+/* =========================================
+   1. MOBILE NAVIGATION
+========================================= */
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+const navLinks = document.querySelectorAll(".nav-link");
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = navMenu.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
+
+
+// Close the mobile menu when a navigation link is clicked.
+
+navLinks.forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+        navMenu.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+    });
+
+});
+
+
+// Close the menu if the user clicks outside the navigation.
+
+document.addEventListener("click", (event) => {
+
+    const clickedInsideMenu = navMenu.contains(event.target);
+    const clickedToggle = menuToggle.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedToggle) {
+
+        navMenu.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+    }
+
+});
+
+// Allow keyboard users to close the mobile menu with Escape.
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape" && navMenu.classList.contains("open")) {
+
+        navMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.focus();
+
+    }
+
+});
+
+
+/* =========================================
+   2. SCROLL REVEAL ANIMATIONS
+========================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+
+    revealElements.forEach((element) => {
+
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach((element) => {
+
+        element.classList.add("show");
+
+    });
+
+}
+
+
+
+/* =========================================
+   3. ACTIVE NAVIGATION LINK
+========================================= */
+
+const sections = document.querySelectorAll("main section[id]");
+
+function updateActiveNavigation() {
+
+    let currentSection = "home";
+
+    sections.forEach((section) => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+
+            currentSection = section.getAttribute("id");
+
+        }
+
+    });
+
+
+    navLinks.forEach((link) => {
+
+        link.classList.remove("active");
+        link.removeAttribute("aria-current");
+
+        if (link.getAttribute("href") === `#${currentSection}`) {
+
+            link.classList.add("active");
+            link.setAttribute("aria-current", "location");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", updateActiveNavigation);
+updateActiveNavigation();
+
+
+
+/* =========================================
+   4. BACK TO TOP BUTTON
+========================================= */
+
+const backToTopButton = document.getElementById("back-to-top");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 500) {
+
+        backToTopButton.classList.add("visible");
+
+    } else {
+
+        backToTopButton.classList.remove("visible");
+
+    }
+
+});
+
+
+backToTopButton.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+    });
+
+});
+
+
+
+/* =========================================
+   5. HERO TYPING ANIMATION
+========================================= */
+
+const typingText = document.getElementById("typing-text");
+
+const roles = [
+    "Future Full-Stack Developer",
+    "Always Learning",
+    "Building Web Experiences"
+];
+
+let roleIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+
+function typeRole() {
+
+    if (prefersReducedMotion) {
+
+        typingText.textContent = roles[0];
+
+        return;
+
+    }
+
+    const currentRole = roles[roleIndex];
+
+    if (deleting) {
+
+        characterIndex--;
+
+    } else {
+
+        characterIndex++;
+
+    }
+
+
+    typingText.textContent = currentRole.substring(
+        0,
+        characterIndex
+    );
+
+
+    let typingSpeed = deleting ? 45 : 85;
+
+
+    if (!deleting && characterIndex === currentRole.length) {
+
+        deleting = true;
+
+        typingSpeed = 1800;
+
+    } else if (deleting && characterIndex === 0) {
+
+        deleting = false;
+
+        roleIndex = (roleIndex + 1) % roles.length;
+
+        typingSpeed = 400;
+
+    }
+
+
+    setTimeout(typeRole, typingSpeed);
+
+}
+
+
+typeRole();
+
+
+
+/* =========================================
+   6. CONTACT FORM VALIDATION
+========================================= */
+
+const contactForm = document.getElementById("contact-form");
+
+const formStatus = document.getElementById("form-status");
+
+
+const formFields = {
+
+    name: document.getElementById("name"),
+
+    email: document.getElementById("email"),
+
+    subject: document.getElementById("subject"),
+
+    message: document.getElementById("message")
+
+};
+
+
+const errorElements = {
+
+    name: document.getElementById("name-error"),
+
+    email: document.getElementById("email-error"),
+
+    subject: document.getElementById("subject-error"),
+
+    message: document.getElementById("message-error")
+
+};
+
+
+function showError(fieldName, message) {
+
+    errorElements[fieldName].textContent = message;
+
+    formFields[fieldName].classList.add("input-error");
+    formFields[fieldName].setAttribute("aria-invalid", "true");
+
+}
+
+
+function clearError(fieldName) {
+
+    errorElements[fieldName].textContent = "";
+
+    formFields[fieldName].classList.remove("input-error");
+    formFields[fieldName].setAttribute("aria-invalid", "false");
+
+}
+
+
+function validateName() {
+
+    const name = formFields.name.value.trim();
+
+    if (name.length < 2) {
+
+        showError("name", "Please enter your name.");
+
+        return false;
+
+    }
+
+    clearError("name");
+
+    return true;
+
+}
+
+
+function validateEmail() {
+
+    const email = formFields.email.value.trim();
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+
+        showError("email", "Please enter a valid email address.");
+
+        return false;
+
+    }
+
+    clearError("email");
+
+    return true;
+
+}
+
+
+function validateSubject() {
+
+    const subject = formFields.subject.value.trim();
+
+    if (subject.length < 3) {
+
+        showError("subject", "Please enter a subject.");
+
+        return false;
+
+    }
+
+    clearError("subject");
+
+    return true;
+
+}
+
+
+function validateMessage() {
+
+    const message = formFields.message.value.trim();
+
+    if (message.length < 10) {
+
+        showError("message", "Message must contain at least 10 characters.");
+
+        return false;
+
+    }
+
+    clearError("message");
+
+    return true;
+
+}
+
+
+// Validate individual fields when the visitor leaves them.
+
+formFields.name.addEventListener("blur", validateName);
+
+formFields.email.addEventListener("blur", validateEmail);
+
+formFields.subject.addEventListener("blur", validateSubject);
+
+formFields.message.addEventListener("blur", validateMessage);
+
+
+// Clear an error when the visitor starts correcting a field.
+
+Object.keys(formFields).forEach((fieldName) => {
+
+    formFields[fieldName].addEventListener("input", () => {
+
+        clearError(fieldName);
+
+        formStatus.textContent =
+            "This form validates your message only. It does not send emails.";
+
+        formStatus.className = "form-status";
+
+    });
+
+});
+
+
+// Validate the complete form when the visitor submits it.
+
+contactForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const isNameValid = validateName();
+
+    const isEmailValid = validateEmail();
+
+    const isSubjectValid = validateSubject();
+
+    const isMessageValid = validateMessage();
+
+
+    const isFormValid =
+        isNameValid &&
+        isEmailValid &&
+        isSubjectValid &&
+        isMessageValid;
+
+
+    if (isFormValid) {
+
+        formStatus.textContent =
+            "Your message passed validation, but it has NOT been sent. Email delivery is not configured yet.";
+
+        formStatus.className = "form-status success";
+
+    } else {
+
+        formStatus.textContent =
+            "Please correct the highlighted fields and try again.";
+
+        formStatus.className = "form-status error";
+
+    }
+
+});
+
+
+
+/* =========================================
+   7. AUTOMATIC FOOTER YEAR
+========================================= */
+
+const currentYear = document.getElementById("current-year");
+
+currentYear.textContent = new Date().getFullYear();

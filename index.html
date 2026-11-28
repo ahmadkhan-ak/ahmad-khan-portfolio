@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Ahmad Khan - Frontend Developer working towards becoming a Full-Stack Developer.">
+    <meta name="theme-color" content="#090D18">
+
+    <title>Ahmad Khan | Frontend Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Background decoration -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="#home" class="logo">
+                Ahmad<span>.</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#journey" class="nav-link">Journey</a></li>
+                <li><a href="#contact" class="nav-link nav-contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 1. HOME / HERO SECTION -->
+        <section class="hero section" id="home">
+            <div class="container hero-container">
+
+                <div class="hero-content reveal">
+
+                    <span class="hero-greeting">
+                        Hello, welcome to my portfolio
+                    </span>
+
+                    <h1>
+                        Hi, I'm <span class="gradient-text">Ahmad Khan.</span>
+                    </h1>
+
+                    <h2 class="hero-heading">
+                        I build modern web experiences.
+                    </h2>
+
+                    <p class="hero-description">
+                        I'm a passionate frontend developer focused on creating
+                        modern, responsive and interactive websites. Currently
+                        learning backend development with Node.js and working
+                        toward becoming a full-stack developer.
+                    </p>
+
+                    <div class="hero-role">
+                        <span class="status-dot"></span>
+                        <span>Frontend Developer</span>
+                        <span class="role-divider">|</span>
+                        <span class="typing-text" id="typing-text">
+                            Future Full-Stack Developer
+                        </span>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            Explore My Work <span>↗</span>
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline">
+                            Let's Talk
+                        </a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a
+                            href="https://github.com/ahmadkhan-ak"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub profile"
+                        >
+                            GitHub ↗
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="hero-image-area reveal">
+
+                    <div class="hero-image-glow"></div>
+
+                   
+
+                       
+                                    <div class="hero-image-frame">
+    <img
+        src="assets/images/profile1.png"
+        alt="Ahmad Khan - Frontend Developer"
+        class="profile-photo"
+    >
+</div>
+
+
+                    <div class="floating-card floating-card-top">
+                        <span class="floating-icon">✦</span>
+                        <span>Creative Developer</span>
+                    </div>
+
+                    <div class="floating-card floating-card-bottom">
+                        <span class="floating-icon">⌘</span>
+                        <span>Always Learning</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+                <span></span>
+            </a>
+        </section>
+
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section class="section about-section" id="about">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-label">GET TO KNOW ME</span>
+                    <h2>About <span class="gradient-text">Me</span></h2>
+                    <p>A little introduction about who I am and what I do.</p>
+                </div>
+
+                <div class="about-grid">
+
+                    <div class="about-content reveal">
+
+                        <h3>I'm Ahmad Khan, a Frontend Web Developer.</h3>
+
+                        <p>
+                            I enjoy building modern, responsive, and interactive
+                            websites. I know HTML, CSS, JavaScript, Git, and GitHub.
+                            I'm currently learning backend development with Node.js
+                            as I work towards my goal of becoming a professional
+                            Full-Stack Developer.
+                        </p>
+
+                        <p>
+                            I believe in continuous learning, practicing my skills,
+                            and improving by building projects.
+                        </p>
+
+                        <div class="about-highlights">
+
+                            <div class="highlight-item">
+                                <span class="highlight-icon">⌘</span>
+                                <div>
+                                    <h4>Frontend Development</h4>
+                                    <p>Building responsive web experiences.</p>
+                                </div>
+                            </div>
+
+                            <div class="highlight-item">
+                                <span class="highlight-icon">↗</span>
+                                <div>
+                                    <h4>Continuous Learning</h4>
+                                    <p>Currently exploring backend development.</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="about-card reveal">
+
+                        <div class="about-card-top">
+                            <span class="card-dot"></span>
+                            <span>Developer Profile</span>
+                        </div>
+<!--  -->
+                        <div class="about-avatar">
+    <img
+        src="assets/images/profile1.png"
+        alt="Ahmad Khan"
+    >
+</div>
+                        <!-- <div class="about-avatar">AK
+
+                        </div> -->
+
+                        <h3>Ahmad Khan</h3>
+                        <p class="about-card-role">Frontend Web Developer</p>
+
+                        <div class="about-card-divider"></div>
+
+                        <div class="profile-detail">
+                            <span>Current Focus</span>
+                            <strong>Frontend Development</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span>Learning</span>
+                            <strong>Node.js & Backend</strong>
+                        </div>
+
+                        <div class="profile-detail">
+                            <span>Future Goal</span>
+                            <strong>Full-Stack Developer</strong>
+                        </div>
+
+                    </div>
+<!--  -->
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 3. SKILLS SECTION -->
+        <section class="section skills-section" id="skills">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-label">WHAT I KNOW</span>
+                    <h2>My <span class="gradient-text">Skills</span></h2>
+                    <p>My current skills, what I'm learning, and my future goal.</p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <!-- Current Skills -->
+                    <div class="skill-group reveal">
+
+                        <div class="skill-group-heading">
+                            <span class="skill-group-icon blue-icon">⌘</span>
+                            <div>
+                                <h3>Current Skills</h3>
+                                <p>Technologies I currently know</p>
+                            </div>
+                        </div>
+
+                        <div class="skill-list">
+
+                            <div class="skill-card">
+                                <span class="skill-symbol html-symbol">5</span>
+                                <div>
+                                    <h4>HTML</h4>
+                                    <p>Web page structure</p>
+                                </div>
+                            </div>
+
+                            <div class="skill-card">
+                                <span class="skill-symbol css-symbol">3</span>
+                                <div>
+                                    <h4>CSS</h4>
+                                    <p>Web page styling</p>
+                                </div>
+                            </div>
+
+                            <div class="skill-card">
+                                <span class="skill-symbol js-symbol">JS</span>
+                                <div>
+                                    <h4>JavaScript</h4>
+                                    <p>Website interactions</p>
+                                </div>
+                            </div>
+
+                            <div class="skill-card">
+                                <span class="skill-symbol git-symbol">G</span>
+                                <div>
+                                    <h4>Git</h4>
+                                    <p>Version control</p>
+                                </div>
+                            </div>
+
+                            <div class="skill-card">
+                                <span class="skill-symbol github-symbol">GH</span>
+                                <div>
+                                    <h4>GitHub</h4>
+                                    <p>Code hosting</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Currently Learning -->
+                    <div class="skill-group reveal">
+
+                        <div class="skill-group-heading">
+                            <span class="skill-group-icon purple-icon">✦</span>
+                            <div>
+                                <h3>Currently Learning</h3>
+                                <p>My learning progress</p>
+                            </div>
+                        </div>
+
+                        <div class="skill-list">
+
+                            <div class="skill-card">
+                                <span class="skill-symbol node-symbol">N</span>
+                                <div>
+                                    <h4>Node.js</h4>
+                                    <p>Learning backend development</p>
+                                </div>
+                            </div>
+
+                            <div class="skill-card">
+                                <span class="skill-symbol backend-symbol">⌘</span>
+                                <div>
+                                    <h4>Backend Development</h4>
+                                    <p>Exploring server-side development</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Future Goal -->
+                    <div class="skill-group goal-group reveal">
+
+                        <div class="skill-group-heading">
+                            <span class="skill-group-icon goal-icon">◎</span>
+                            <div>
+                                <h3>Future Career Goal</h3>
+                                <p>What I'm working towards</p>
+                            </div>
+                        </div>
+
+                        <div class="goal-card">
+                            <div class="goal-symbol">✧</div>
+                            <h4>Full-Stack Developer</h4>
+                            <p>
+                                My goal is to become a professional Full-Stack
+                                Developer by continuing to learn and practice
+                                frontend and backend development.
+                            </p>
+                            <span class="goal-tag">Future Goal</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 4. PROJECTS SECTION -->
+        <section class="section projects-section" id="projects">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-label">MY WORK</span>
+                    <h2>Featured <span class="gradient-text">Projects</span></h2>
+                    <p>
+                        A showcase of projects I have worked on and built.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!--
+                        Actual project information has not been supplied yet.
+                        Add project cards here when real project details are available.
+                    -->
+
+                    <div class="projects-empty reveal">
+
+                        <div class="empty-project-icon">⌘</div>
+
+                        <h3>Projects Coming Soon</h3>
+
+                        <p>
+                            My project details will be added here as they become
+                            available. I believe in showcasing real work and
+                            genuine learning progress.
+                        </p>
+
+                        <span class="empty-project-tag">Building & Learning</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 5. EDUCATION SECTION -->
+        <section class="section education-section" id="education">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-label">MY ACADEMIC BACKGROUND</span>
+                    <h2>My <span class="gradient-text">Education</span></h2>
+                    <p>My educational background and current studies.</p>
+                </div>
+
+                <div class="education-wrapper reveal">
+
+                    <div class="education-card">
+
+                        <div class="education-icon">✦</div>
+
+                        <div class="education-content">
+
+                            <span class="education-status">
+                                Currently Studying
+                            </span>
+
+                            <h3>
+                                Bachelor of Science in Software Engineering
+                            </h3>
+
+                            <p class="education-description">
+                                Currently pursuing a degree in Software Engineering.
+                            </p>
+
+                            <div class="education-meta">
+                                <span>◈ Software Engineering</span>
+                                <span>◷ Currently Studying</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 6. MY LEARNING JOURNEY SECTION -->
+        <section class="section journey-section" id="journey">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-label">MY DEVELOPMENT PATH</span>
+                    <h2>My Learning <span class="gradient-text">Journey</span></h2>
+                    <p>
+                        My journey of learning, practicing, and growing as a developer.
+                    </p>
+                </div>
+
+                <div class="journey-timeline">
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-marker current-marker">01</div>
+
+                        <div class="timeline-card">
+
+                            <span class="timeline-status current-status">
+                                Current Skills
+                            </span>
+
+                            <h3>Frontend Development</h3>
+
+                            <p>
+                                Learning and practicing frontend development
+                                by building web pages and interactive experiences.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Git</span>
+                                <span>GitHub</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-marker learning-marker">02</div>
+
+                        <div class="timeline-card">
+
+                            <span class="timeline-status learning-status">
+                                Currently Learning
+                            </span>
+
+                            <h3>Backend Development</h3>
+
+                            <p>
+                                Exploring backend development and learning
+                                Node.js to expand my development knowledge.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>Node.js</span>
+                                <span>Backend Development</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-marker future-marker">03</div>
+
+                        <div class="timeline-card">
+
+                            <span class="timeline-status future-status">
+                                Future Goal
+                            </span>
+
+                            <h3>Full-Stack Developer</h3>
+
+                            <p>
+                                My long-term goal is to become a professional
+                                Full-Stack Developer with knowledge of both
+                                frontend and backend development.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>Frontend</span>
+                                <span>Backend</span>
+                                <span>Full-Stack Development</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Learning highlights -->
+                <div class="learning-highlights reveal">
+
+                    <div class="section-heading small-heading">
+                        <span class="section-label">MY MINDSET</span>
+                        <h3>How I Keep <span class="gradient-text">Growing</span></h3>
+                    </div>
+
+                    <div class="highlights-grid">
+
+                        <div class="learning-highlight">
+                            <span>⌘</span>
+                            <h4>Practice</h4>
+                            <p>Improve by practicing regularly.</p>
+                        </div>
+
+                        <div class="learning-highlight">
+                            <span>✦</span>
+                            <h4>Build Projects</h4>
+                            <p>Apply knowledge through real projects.</p>
+                        </div>
+
+                        <div class="learning-highlight">
+                            <span>◎</span>
+                            <h4>Keep Learning</h4>
+                            <p>Explore new concepts and technologies.</p>
+                        </div>
+
+                        <div class="learning-highlight">
+                            <span>↗</span>
+                            <h4>Make Progress</h4>
+                            <p>Keep improving step by step.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 7. CONTACT SECTION -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-label">GET IN TOUCH</span>
+                    <h2>Let's <span class="gradient-text">Connect</span></h2>
+                    <p>
+                        Have a question or want to connect? Feel free to reach out.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-info reveal">
+
+                        <h3>Let's work towards something great.</h3>
+
+                        <p>
+                            I'm always interested in connecting with people,
+                            learning from others, and exploring opportunities
+                            to grow as a developer.
+                        </p>
+
+                        <div class="contact-detail">
+
+                            <span class="contact-detail-icon">GH</span>
+
+                            <div>
+                                <span>GitHub</span>
+                                <a
+                                    href="https://github.com/ahmadkhan-ak"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    github.com/ahamdkhan-ak ↗
+                                </a>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-detail">
+
+                            <span class="contact-detail-icon">in</span>
+
+                            <div>
+                                <span>LinkedIn</span>
+                                <p>Not available yet</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form performs validation only; it does not send emails. -->
+                    <form class="contact-form reveal" id="contact-form" novalidate>
+
+                        <h3>Send a Message</h3>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    aria-describedby="name-error"
+                                    aria-invalid="false"
+                                    placeholder="Enter your name"
+                                    autocomplete="name"
+                                    required
+                                >
+                                <small class="error-message" id="name-error"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    aria-describedby="email-error"
+                                    aria-invalid="false"
+                                    placeholder="Enter your email"
+                                    autocomplete="email"
+                                    required
+                                >
+                                <small class="error-message" id="email-error"></small>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                aria-describedby="subject-error"
+                                aria-invalid="false"
+                                placeholder="Enter message subject"
+                                required
+                            >
+                            <small class="error-message" id="subject-error"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                aria-describedby="message-error"
+                                aria-invalid="false"
+                                rows="5"
+                                placeholder="Write your message..."
+                                required
+                            ></textarea>
+                            <small class="error-message" id="message-error"></small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            Validate Message <span>↗</span>
+                        </button>
+
+                        <p
+                            class="form-status"
+                            id="form-status"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            This form currently validates your message only.
+                            It does not send emails.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="#home" class="logo">
+                Ahmad<span>.</span>
+            </a>
+
+            <p class="footer-role">
+                Frontend Developer | Aspiring Full-Stack Developer.
+            </p>
+
+            <div class="footer-line"></div>
+
+            <p class="copyright">
+                © <span id="current-year"></span> Ahmad Khan. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        ↑
+    </button>
+
+</body>
+</html>
