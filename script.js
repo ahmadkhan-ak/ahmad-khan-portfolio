@@ -313,17 +313,6 @@ typeRole();
 const contactForm = document.getElementById("contact-form");
 
 const formStatus = document.getElementById("form-status");
-const submitButton = contactForm.querySelector('button[type="submit"]');
-const submitButtonLabel = submitButton.innerHTML;
-const contactPageUrl = document.getElementById("contact-page-url");
-const contactReplyTo = document.getElementById("contact-replyto");
-
-if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-    const pageUrl = new URL(window.location.href);
-    pageUrl.search = "";
-    pageUrl.hash = "";
-    contactPageUrl.value = pageUrl.toString();
-}
 
 
 const formFields = {
@@ -470,7 +459,7 @@ Object.keys(formFields).forEach((fieldName) => {
         clearError(fieldName);
 
         formStatus.textContent =
-            "Your message will be sent to Ahmad when you submit the form.";
+            "Email sending isn't set up yet. Submit to see the contact details.";
 
         formStatus.className = "form-status";
 
@@ -481,99 +470,12 @@ Object.keys(formFields).forEach((fieldName) => {
 
 // Validate the complete form when the visitor submits it.
 
-contactForm.addEventListener("submit", async (event) => {
+contactForm.addEventListener("submit", (event) => {
 
     event.preventDefault();
-
-    const isNameValid = validateName();
-
-    const isEmailValid = validateEmail();
-
-    const isSubjectValid = validateSubject();
-
-    const isMessageValid = validateMessage();
-
-
-    const isFormValid =
-        isNameValid &&
-        isEmailValid &&
-        isSubjectValid &&
-        isMessageValid;
-
-
-    if (isFormValid) {
-
-        if (window.location.protocol === "file:") {
-            formStatus.textContent =
-                "This local file preview cannot send the form. Open the published HTTPS portfolio to send your message.";
-            formStatus.className = "form-status error";
-            return;
-        }
-
-        contactReplyTo.value = formFields.email.value.trim();
-        formStatus.textContent = "Sending your message…";
-        formStatus.className = "form-status success";
-        submitButton.disabled = true;
-        submitButton.textContent = "Sending…";
-
-        const controller = new AbortController();
-        // FormSubmit can be slow to answer; allow enough time before reporting a timeout.
-        const timeoutId = window.setTimeout(() => controller.abort(), 60000);
-
-        try {
-            const formData = Object.fromEntries(new FormData(contactForm).entries());
-            const response = await fetch("https://formsubmit.co/ajax/ahmadkhan295ak@gmail.com", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify(formData),
-                signal: controller.signal
-            });
-
-            let result;
-            try {
-                result = await response.json();
-            } catch {
-                throw new Error(`Email service returned an unreadable response (HTTP ${response.status}).`);
-            }
-
-            if (!response.ok || result.success === false || result.success === "false") {
-                throw new Error(result.message || `Email service rejected the message (HTTP ${response.status}).`);
-            }
-
-            contactForm.reset();
-            formStatus.textContent = "Message sent. Thank you for reaching out!";
-            formStatus.className = "form-status success";
-        } catch (error) {
-            let reason = error.message;
-            if (error.name === "AbortError") {
-                reason = "The email service took too long to respond. Please try again in a moment.";
-            } else if (error instanceof TypeError) {
-                reason = "The browser could not connect to the email service. Check your connection or try disabling a network blocker.";
-            }
-
-            const activationRequired = reason.toLowerCase().includes("activation");
-            formStatus.textContent = activationRequired
-                ? `${reason} Check ahmadkhan295ak@gmail.com for FormSubmit’s “Activate Form” email, then try again.`
-                : `Your message was not sent: ${reason} You can also email ahmadkhan295ak@gmail.com directly.`;
-            formStatus.className = "form-status error";
-            console.error("Portfolio contact form submission failed:", error);
-        } finally {
-            window.clearTimeout(timeoutId);
-            submitButton.disabled = false;
-            submitButton.innerHTML = submitButtonLabel;
-        }
-
-    } else {
-
-        formStatus.textContent =
-            "Please correct the highlighted fields and try again.";
-
-        formStatus.className = "form-status error";
-
-    }
+    formStatus.innerHTML =
+        'Email sending is not set up yet. Please contact me directly at <a href="mailto:ahmadkhan295ak@gmail.com">ahmadkhan295ak@gmail.com</a>.';
+    formStatus.className = "form-status error";
 
 });
 
