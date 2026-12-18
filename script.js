@@ -314,6 +314,7 @@ const contactForm = document.getElementById("contact-form");
 
 const formStatus = document.getElementById("form-status");
 const submitButton = contactForm.querySelector('button[type="submit"]');
+const submitButtonLabel = submitButton.innerHTML;
 const contactPageUrl = document.getElementById("contact-page-url");
 const contactReplyTo = document.getElementById("contact-replyto");
 
@@ -510,15 +511,59 @@ contactForm.addEventListener("submit", async (event) => {
         }
 
         contactReplyTo.value = formFields.email.value.trim();
-        formStatus.textContent =
-            "Opening the secure email service in a new tab. Follow the instructions there to finish sending your message.";
+        formStatus.textContent = "Sending your message…";
         formStatus.className = "form-status success";
         submitButton.disabled = true;
-        submitButton.textContent = "Opening…";
+        submitButton.textContent = "Sending…";
 
-        // Use a normal browser POST instead of fetch. This avoids a failed
-        // cross-origin AJAX request and lets FormSubmit display its response.
-        HTMLFormElement.prototype.submit.call(contactForm);
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
+        try {
+            const formData = Object.fromEntries(new FormData(contactForm).entries());
+            const response = await fetch("https://formsubmit.co/ajax/ahmadkhan295ak@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(formData),
+                signal: controller.signal
+            });
+
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error(`Email service returned an unreadable response (HTTP ${response.status}).`);
+            }
+
+            if (!response.ok || result.success === false || result.success === "false") {
+                throw new Error(result.message || `Email service rejected the message (HTTP ${response.status}).`);
+            }
+
+            contactForm.reset();
+            formStatus.textContent = "Message sent. Thank you for reaching out!";
+            formStatus.className = "form-status success";
+        } catch (error) {
+            let reason = error.message;
+            if (error.name === "AbortError") {
+                reason = "The email service took too long to respond. Please try again in a moment.";
+            } else if (error instanceof TypeError) {
+                reason = "The browser could not connect to the email service. Check your connection or try disabling a network blocker.";
+            }
+
+            const activationRequired = reason.toLowerCase().includes("activation");
+            formStatus.textContent = activationRequired
+                ? `${reason} Check ahmadkhan295ak@gmail.com for FormSubmit’s “Activate Form” email, then try again.`
+                : `Your message was not sent: ${reason} You can also email ahmadkhan295ak@gmail.com directly.`;
+            formStatus.className = "form-status error";
+            console.error("Portfolio contact form submission failed:", error);
+        } finally {
+            window.clearTimeout(timeoutId);
+            submitButton.disabled = false;
+            submitButton.innerHTML = submitButtonLabel;
+        }
 
     } else {
 
