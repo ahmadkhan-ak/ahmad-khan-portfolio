@@ -22,7 +22,7 @@ function setTheme(theme) {
 
 let savedTheme = "dark";
 try {
-    savedTheme = localStorage.getItem("portfolio-theme-v2") || "dark";
+    savedTheme = localStorage.getItem("portfolio-theme-v3") || "dark";
 } catch (error) {
     // Theme switching still works when browser storage is unavailable.
 }
@@ -32,7 +32,7 @@ themeToggle.addEventListener("click", () => {
     const nextTheme = document.body.dataset.theme === "light" ? "dark" : "light";
     setTheme(nextTheme);
     try {
-        localStorage.setItem("portfolio-theme-v2", nextTheme);
+        localStorage.setItem("portfolio-theme-v3", nextTheme);
     } catch (error) {
         // Keep the selected theme for this page even without persistent storage.
     }
