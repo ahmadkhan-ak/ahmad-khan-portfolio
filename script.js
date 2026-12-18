@@ -5,6 +5,38 @@
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 const navLinks = document.querySelectorAll(".nav-link");
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const themeLabel = document.getElementById("theme-label");
+
+function setTheme(theme) {
+    const isLight = theme === "light";
+    document.body.dataset.theme = isLight ? "light" : "dark";
+    themeIcon.textContent = isLight ? "☾" : "☼";
+    themeLabel.textContent = isLight ? "Dark mode" : "Light mode";
+    themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+    themeToggle.setAttribute("title", isLight ? "Switch to dark theme" : "Switch to light theme");
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", isLight ? "#f3f5f7" : "#050607");
+}
+
+let savedTheme = "dark";
+try {
+    savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+} catch (error) {
+    // Theme switching still works when browser storage is unavailable.
+}
+setTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+    const nextTheme = document.body.dataset.theme === "light" ? "dark" : "light";
+    setTheme(nextTheme);
+    try {
+        localStorage.setItem("portfolio-theme", nextTheme);
+    } catch (error) {
+        // Keep the selected theme for this page even without persistent storage.
+    }
+});
 
 menuToggle.addEventListener("click", () => {
 
