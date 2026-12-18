@@ -750,9 +750,11 @@ ul {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
+    min-width: 0;
 }
 
 .skill-group {
+    min-width: 0;
     padding: 28px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -807,11 +809,13 @@ ul {
 
 .skill-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    min-width: 0;
 }
 
 .skill-card {
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -821,6 +825,8 @@ ul {
     background: rgba(8, 9, 10, 0.72);
     transition: var(--transition);
 }
+
+.skill-card > div { min-width: 0; }
 
 .skill-card:hover {
     border-color: rgba(56, 189, 248, 0.35);
@@ -874,6 +880,7 @@ ul {
 .skill-card p {
     font-size: 0.68rem;
     color: var(--text-secondary);
+    overflow-wrap: anywhere;
 }
 
 .goal-group {
@@ -1233,6 +1240,12 @@ ul {
     align-items: center;
     gap: 15px;
     margin-bottom: 25px;
+    min-width: 0;
+}
+
+.contact-detail > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .contact-detail-icon {
@@ -1560,6 +1573,8 @@ ul {
         grid-template-columns: 1fr;
     }
 
+    .skills-grid { grid-template-columns: 1fr; }
+
     .highlights-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1661,7 +1676,7 @@ ul {
     }
 
     .skill-list {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
     }
 
     .goal-group {

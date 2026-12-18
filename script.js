@@ -20,9 +20,9 @@ function setTheme(theme) {
     document.querySelector('meta[name="theme-color"]').setAttribute("content", isLight ? "#f3f5f7" : "#050607");
 }
 
-let savedTheme = "dark";
+let savedTheme = "light";
 try {
-    savedTheme = localStorage.getItem("portfolio-theme-v3") || "dark";
+    savedTheme = localStorage.getItem("portfolio-theme-v4") || "light";
 } catch (error) {
     // Theme switching still works when browser storage is unavailable.
 }
@@ -32,7 +32,7 @@ themeToggle.addEventListener("click", () => {
     const nextTheme = document.body.dataset.theme === "light" ? "dark" : "light";
     setTheme(nextTheme);
     try {
-        localStorage.setItem("portfolio-theme-v3", nextTheme);
+        localStorage.setItem("portfolio-theme-v4", nextTheme);
     } catch (error) {
         // Keep the selected theme for this page even without persistent storage.
     }
@@ -459,7 +459,7 @@ Object.keys(formFields).forEach((fieldName) => {
         clearError(fieldName);
 
         formStatus.textContent =
-            "This form validates your message only. It does not send emails.";
+            "Your email app will open with the message ready to send.";
 
         formStatus.className = "form-status";
 
@@ -493,9 +493,17 @@ contactForm.addEventListener("submit", (event) => {
     if (isFormValid) {
 
         formStatus.textContent =
-            "Your message passed validation, but it has NOT been sent. Email delivery is not configured yet.";
+            "Opening your email app. Review the message, then press Send.";
 
         formStatus.className = "form-status success";
+
+        const recipient = "ahmadkhan295ak@gmail.com";
+        const subject = encodeURIComponent(formFields.subject.value.trim());
+        const body = encodeURIComponent(
+            `Name: ${formFields.name.value.trim()}\nEmail: ${formFields.email.value.trim()}\n\n${formFields.message.value.trim()}`
+        );
+
+        window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
 
     } else {
 
