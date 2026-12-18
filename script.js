@@ -526,10 +526,15 @@ contactForm.addEventListener("submit", async (event) => {
                 },
                 body: JSON.stringify(formData)
             });
-            const result = await response.json();
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error(`Email service returned an unreadable response (HTTP ${response.status}).`);
+            }
 
             if (!response.ok || result.success === false || result.success === "false") {
-                throw new Error(result.message || "The message could not be sent.");
+                throw new Error(result.message || `Email service rejected the message (HTTP ${response.status}).`);
             }
 
             contactForm.reset();
@@ -537,9 +542,13 @@ contactForm.addEventListener("submit", async (event) => {
                 "Message sent. Thank you for reaching out!";
             formStatus.className = "form-status success";
         } catch (error) {
+            const reason = error instanceof TypeError
+                ? "The browser could not connect to the email service. Check your connection or try disabling a network blocker."
+                : error.message;
             formStatus.textContent =
-                "Your message could not be sent. If this is the first use, confirm FormSubmit’s activation email in Ahmad’s inbox, then try again. You can also email him directly at ahmadkhan295ak@gmail.com.";
+                `Your message was not sent: ${reason} If this is the first submission, confirm FormSubmit’s activation email in Ahmad’s inbox. You can also email ahmadkhan295ak@gmail.com directly.`;
             formStatus.className = "form-status error";
+            console.error("Portfolio contact form submission failed:", error);
         } finally {
             submitButton.disabled = false;
             submitButton.innerHTML = submitButtonLabel;
