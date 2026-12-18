@@ -517,7 +517,8 @@ contactForm.addEventListener("submit", async (event) => {
         submitButton.textContent = "Sending…";
 
         const controller = new AbortController();
-        const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+        // FormSubmit can be slow to answer; allow enough time before reporting a timeout.
+        const timeoutId = window.setTimeout(() => controller.abort(), 60000);
 
         try {
             const formData = Object.fromEntries(new FormData(contactForm).entries());
