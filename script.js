@@ -315,6 +315,14 @@ const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 const submitButton = contactForm.querySelector('button[type="submit"]');
 const submitButtonLabel = submitButton.innerHTML;
+const contactPageUrl = document.getElementById("contact-page-url");
+
+if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    const pageUrl = new URL(window.location.href);
+    pageUrl.search = "";
+    pageUrl.hash = "";
+    contactPageUrl.value = pageUrl.toString();
+}
 
 
 const formFields = {
@@ -494,19 +502,29 @@ contactForm.addEventListener("submit", async (event) => {
 
     if (isFormValid) {
 
+        if (window.location.protocol === "file:") {
+            formStatus.textContent =
+                "This local file preview cannot send the form. Open the published HTTPS portfolio to send your message.";
+            formStatus.className = "form-status error";
+            return;
+        }
+
         formStatus.textContent = "Sending your message…";
         formStatus.className = "form-status success";
         submitButton.disabled = true;
         submitButton.textContent = "Sending…";
 
         try {
+            const formData = Object.fromEntries(new FormData(contactForm).entries());
+            formData._replyto = formFields.email.value.trim();
+
             const response = await fetch("https://formsubmit.co/ajax/ahmadkhan295ak@gmail.com", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json"
                 },
-                body: JSON.stringify(Object.fromEntries(new FormData(contactForm).entries()))
+                body: JSON.stringify(formData)
             });
             const result = await response.json();
 
@@ -520,7 +538,7 @@ contactForm.addEventListener("submit", async (event) => {
             formStatus.className = "form-status success";
         } catch (error) {
             formStatus.textContent =
-                "Sorry, your message could not be sent. Please email ahmadkhan295ak@gmail.com directly.";
+                "Your message could not be sent. If this is the first use, confirm FormSubmit’s activation email in Ahmad’s inbox, then try again. You can also email him directly at ahmadkhan295ak@gmail.com.";
             formStatus.className = "form-status error";
         } finally {
             submitButton.disabled = false;
