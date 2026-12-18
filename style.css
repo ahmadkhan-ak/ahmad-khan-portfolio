@@ -1352,6 +1352,11 @@ ul {
     border: none;
 }
 
+.submit-btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
 .form-status {
     color: var(--text-secondary);
     font-size: 0.75rem;

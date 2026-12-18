@@ -313,6 +313,8 @@ typeRole();
 const contactForm = document.getElementById("contact-form");
 
 const formStatus = document.getElementById("form-status");
+const submitButton = contactForm.querySelector('button[type="submit"]');
+const submitButtonLabel = submitButton.innerHTML;
 
 
 const formFields = {
@@ -459,7 +461,7 @@ Object.keys(formFields).forEach((fieldName) => {
         clearError(fieldName);
 
         formStatus.textContent =
-            "Your email app will open with the message ready to send.";
+            "Your message will be sent to Ahmad when you submit the form.";
 
         formStatus.className = "form-status";
 
@@ -470,7 +472,7 @@ Object.keys(formFields).forEach((fieldName) => {
 
 // Validate the complete form when the visitor submits it.
 
-contactForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
@@ -492,18 +494,38 @@ contactForm.addEventListener("submit", (event) => {
 
     if (isFormValid) {
 
-        formStatus.textContent =
-            "Opening your email app. Review the message, then press Send.";
-
+        formStatus.textContent = "Sending your message…";
         formStatus.className = "form-status success";
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending…";
 
-        const recipient = "ahmadkhan295ak@gmail.com";
-        const subject = encodeURIComponent(formFields.subject.value.trim());
-        const body = encodeURIComponent(
-            `Name: ${formFields.name.value.trim()}\nEmail: ${formFields.email.value.trim()}\n\n${formFields.message.value.trim()}`
-        );
+        try {
+            const response = await fetch("https://formsubmit.co/ajax/ahmadkhan295ak@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(Object.fromEntries(new FormData(contactForm).entries()))
+            });
+            const result = await response.json();
 
-        window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+            if (!response.ok || result.success === false || result.success === "false") {
+                throw new Error(result.message || "The message could not be sent.");
+            }
+
+            contactForm.reset();
+            formStatus.textContent =
+                "Message sent. Thank you for reaching out!";
+            formStatus.className = "form-status success";
+        } catch (error) {
+            formStatus.textContent =
+                "Sorry, your message could not be sent. Please email ahmadkhan295ak@gmail.com directly.";
+            formStatus.className = "form-status error";
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML = submitButtonLabel;
+        }
 
     } else {
 
